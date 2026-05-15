@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WBS — 작업 일정</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <link rel="stylesheet" href="css/tasks.css">
+  <link rel="stylesheet" href="css/modal.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__brand">
+        <h1 class="header__title">WBS</h1>
+        <p class="header__subtitle">작업 분해 구조 · 계획/실적 일정 관리</p>
+      </div>
+      <form class="search-period" id="searchPeriodForm">
+        <fieldset class="search-period__fields">
+          <legend class="visually-hidden">검색 기간</legend>
+          <label class="search-period__label">
+            <span>시작일</span>
+            <input type="date" id="periodStart" name="periodStart" required>
+          </label>
+          <span class="search-period__sep" aria-hidden="true">—</span>
+          <label class="search-period__label">
+            <span>종료일</span>
+            <input type="date" id="periodEnd" name="periodEnd" required>
+          </label>
+          <button type="submit" class="btn btn--primary">기간 적용</button>
+          <button type="button" class="btn btn--ghost" id="resetPeriodBtn">기본값</button>
+        </fieldset>
+      </form>
+    </header>
+
+    <main class="main">
+      <aside class="task-panel">
+        <div class="task-panel__header">
+          <h2 class="task-panel__title">작업 목록</h2>
+          <button type="button" class="btn btn--primary btn--sm" id="addTaskBtn">+ 작업 추가</button>
+        </div>
+        <div class="task-panel__list" id="taskList" role="list"></div>
+        <p class="task-panel__empty" id="taskListEmpty">등록된 작업이 없습니다.</p>
+      </aside>
+
+      <section class="schedule-panel" aria-label="작업 일정">
+        <div class="schedule-panel__toolbar">
+          <h2 class="schedule-panel__title">일정표</h2>
+          <div class="schedule-panel__meta">
+            <span class="schedule-panel__range" id="scheduleRangeLabel"></span>
+            <span class="schedule-legend">
+              <span class="schedule-legend__item schedule-legend__item--plan">계획</span>
+              <span class="schedule-legend__item schedule-legend__item--actual">실적</span>
+            </span>
+          </div>
+        </div>
+        <div class="schedule-scroll" id="scheduleScroll">
+          <div class="schedule" id="schedule">
+            <div class="schedule__header" id="scheduleHeader"></div>
+            <div class="schedule__body" id="scheduleBody"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="taskModal">
+    <form class="modal__form" id="taskForm">
+      <header class="modal__header">
+        <h3 class="modal__title" id="taskModalTitle">작업 추가</h3>
+        <button type="button" class="modal__close" id="closeModalBtn" aria-label="닫기">&times;</button>
+      </header>
+      <div class="modal__body">
+        <input type="hidden" id="taskId" name="taskId">
+        <label class="field">
+          <span class="field__label">작업명</span>
+          <input type="text" id="taskName" name="taskName" required maxlength="120" placeholder="작업 이름을 입력하세요">
+        </label>
+
+        <fieldset class="phase-fieldset phase-fieldset--plan">
+          <legend class="phase-fieldset__title">계획</legend>
+          <div class="field-row">
+            <label class="field">
+              <span class="field__label">시작일</span>
+              <input type="date" id="planStart" name="planStart" required>
+            </label>
+            <label class="field">
+              <span class="field__label">종료일</span>
+              <input type="date" id="planEnd" name="planEnd" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="phase-fieldset phase-fieldset--actual">
+          <legend class="phase-fieldset__title">실적</legend>
+          <label class="field field--checkbox">
+            <input type="checkbox" id="hasActual" name="hasActual">
+            <span>실적 일정 등록</span>
+          </label>
+          <div class="phase-fieldset__content" id="actualFields" hidden>
+            <div class="field-row">
+              <label class="field">
+                <span class="field__label">시작일</span>
+                <input type="date" id="actualStart" name="actualStart">
+              </label>
+              <label class="field">
+                <span class="field__label">종료일</span>
+                <input type="date" id="actualEnd" name="actualEnd">
+              </label>
+            </div>
+            <label class="field">
+              <span class="field__label">진행률 (%)</span>
+              <input type="range" id="actualProgress" name="actualProgress" min="0" max="100" value="0">
+              <output class="field__output" id="actualProgressValue">0%</output>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span class="field__label">색상</span>
+          <div class="color-picker" id="colorPicker"></div>
+        </label>
+      </div>
+      <footer class="modal__footer">
+        <button type="button" class="btn btn--ghost" id="cancelModalBtn">취소</button>
+        <button type="submit" class="btn btn--primary">저장</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

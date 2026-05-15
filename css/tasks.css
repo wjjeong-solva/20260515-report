@@ -1,0 +1,136 @@
+.task-panel {
+  width: var(--task-panel-width);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+
+.task-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.task-panel__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.task-panel__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.task-panel__empty {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--color-text-dim);
+  font-size: 0.8125rem;
+}
+
+.task-panel__empty.is-hidden {
+  display: none;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition);
+  border: 1px solid transparent;
+}
+
+.task-item:hover {
+  background: var(--color-surface-raised);
+}
+
+.task-item.is-active {
+  background: var(--color-primary-muted);
+  border-color: rgba(91, 141, 239, 0.3);
+}
+
+.task-item__swatch {
+  width: 4px;
+  min-height: 36px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.task-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-item__name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-item__phase {
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.task-item__phase-tag {
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.task-item__phase--plan .task-item__phase-tag {
+  color: var(--color-primary);
+}
+
+.task-item__phase--actual .task-item__phase-tag {
+  color: var(--color-success);
+}
+
+.task-item__actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.task-item:hover .task-item__actions {
+  opacity: 1;
+}
+
+.task-item__btn {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.task-item__btn:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+.task-item__btn--delete:hover {
+  color: var(--color-danger);
+}
